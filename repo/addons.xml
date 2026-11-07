@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <addons>
-<addon id="plugin.video.hdrezka.tv" name="Hdrezka.tv" version="3.3.3" provider-name="MrStealth, dandy, DesSolo, DayAnger">
+<addon id="plugin.video.hdrezka.tv" name="Hdrezka.tv" version="3.3.4" provider-name="MrStealth, dandy, DesSolo, DayAnger">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests"/>
@@ -35,6 +35,7 @@
         <platform>all</platform>
         <assets>
             <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
         </assets>
     </extension>
 </addon>

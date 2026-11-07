@@ -22,28 +22,16 @@ class HDRezkaPlayer(xbmc.Player):
         self.is_paused = False
 
     def onAVStarted(self):
-        item = None
-        for _ in range(5):
-            item = self.getPlayingItem()
-            if item and item.getProperty('addon_id') == self.addon_id and item.getProperty('post_id'):
-                break
-            xbmc.sleep(200)
-
+        item = self.getPlayingItem()
         if not item or item.getProperty('addon_id') != self.addon_id or not item.getProperty('post_id'):
             return
-
-        duration = 0
-        try:
-            duration = self.getTotalTime()
-        except Exception:
-            pass
 
         self.current_video = {
             'post_id': item.getProperty('post_id'),
             'translator_id': item.getProperty('translator_id') or '0',
             'season': item.getProperty('season') or '0',
             'episode': item.getProperty('episode') or '0',
-            'duration': duration,
+            'duration': 0,
             'start_time': time.time(),
         }
         self.last_position = 0

@@ -3,7 +3,7 @@
 [![Kodi Version](https://img.shields.io/badge/Kodi-19%20%7C%2020%20%7C%2021%20%7C%2022%20(Matrix%2C%20Nexus%2C%20Omega%2C%20Piers)-blue.svg)](https://kodi.tv/)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-brightgreen.svg)](https://www.python.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-yellow.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![Version](https://img.shields.io/badge/version-3.3.2-orange.svg)](packages/plugin.video.hdrezka.tv-3.3.2.zip)
+[![Version](https://img.shields.io/badge/version-3.3.4-orange.svg)](packages/plugin.video.hdrezka.tv-3.3.4.zip)
 
 Форк официального дополнения **HDRezka** (`plugin.video.hdrezka.tv`) для медиацентра **Kodi**, восстанавливающий полную работоспособность популярного онлайн-кинотеатра на актуальных зеркалах (включая **kinopub.me**), с обходом антибот-защиты **Anubis PoW**, синхронизацией прогресса с личным кабинетом и поддержкой автоматических обновлений через собственный репозиторий.
 
@@ -42,7 +42,7 @@
 
 ### Способ 2: Прямая установка из ZIP
 
-1. Скачайте последнюю версию дополнения: [**packages/plugin.video.hdrezka.tv-3.3.2.zip**](packages/plugin.video.hdrezka.tv-3.3.2.zip).
+1. Скачайте последнюю версию дополнения: [**packages/plugin.video.hdrezka.tv-3.3.4.zip**](packages/plugin.video.hdrezka.tv-3.3.4.zip).
 2. В Kodi перейдите в **Дополнения** ➔ **«Установить из файла ZIP»** ➔ выберите скачанный архив.
 3. Дополнение обновится с сохранением всех настроек и аккаунта.
 

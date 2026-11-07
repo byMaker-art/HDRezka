@@ -30,7 +30,7 @@ def build():
     zip_name = f"{ADDON_ID}-{version}.zip"
     zip_path = os.path.join(PACKAGES_DIR, zip_name)
 
-    exclude_dirs = {".git", ".idea", "__pycache__", ".vscode", "repo", "repository.hdrezka", "packages", "tools"}
+    exclude_dirs = {".git", ".idea", "__pycache__", ".vscode", "repo", "repository.hdrezka", "packages", "tools", "img"}
     exclude_exts = {".pyc", ".pyo", ".DS_Store", ".zip"}
 
     print(f"Building {zip_name} into packages/...")

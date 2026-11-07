@@ -82,7 +82,7 @@ transliterate = Translit()
 
 socket.setdefaulttimeout(120)
 
-USER_AGENT = "Mozilla/5.0 (Windows NT 6.2; WOW64; rv:40.0) Gecko/20100101 Firefox/40.0"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
 
 CDN_SERIES_URL = "/ajax/get_cdn_series/"
 RUN_PLUGIN_FMT = "RunPlugin(%s)"
@@ -151,6 +151,7 @@ class HdrezkaTV:
         self.profile = xbmcvfs.translatePath(self.addon.getAddonInfo('profile'))
         self.use_transliteration = self.addon.getSettingBool('use_transliteration')
         self.quality = self.addon.getSetting('quality')
+        self.stream_type = self.addon.getSetting('stream_type') or 'hls'
         self.translator = self.addon.getSetting('translator')
         domain = self.addon.getSetting('domain') or 'kinopub.me'
         domain = re.sub(r'^https?://', '', domain.strip()).rstrip('/')
@@ -908,7 +909,7 @@ class HdrezkaTV:
             else:
                 # success, get selected translator streams
                 streams_block = content[0]
-            links = parse_streams(streams_block)
+            links = parse_streams(streams_block, stream_type=self.stream_type)
             play_info = {
                 'post_id': post_id,
                 'translator_id': idt,
@@ -1204,12 +1205,12 @@ class HdrezkaTV:
     def play(self, url, subtitles=None, play_info=None, title=None):
         helpers.log(f'*** play url: {url} subtitles: {subtitles}')
 
+        raw_headers = urllib.parse.urlencode({
+            'User-Agent': USER_AGENT,
+            'Referer': f"{self.url}/"
+        })
         if url and '|' not in url:
-            headers = urllib.parse.urlencode({
-                'User-Agent': USER_AGENT,
-                'Referer': f"{self.url}/"
-            })
-            playback_url = f"{url}|{headers}"
+            playback_url = f"{url}|{raw_headers}"
         else:
             playback_url = url
 
@@ -1219,6 +1220,7 @@ class HdrezkaTV:
             item.setMimeType('application/vnd.apple.mpegurl')
             item.setProperty('inputstream', 'inputstream.adaptive')
             item.setProperty('inputstream.adaptive.manifest_type', 'hls')
+            item.setProperty('inputstream.adaptive.stream_headers', raw_headers)
         else:
             item.setMimeType('video/mp4')
 
@@ -1277,7 +1279,7 @@ class HdrezkaTV:
 
         data = response["url"]
         subtitles = helpers.get_subtitles(response)
-        links = parse_streams(data)
+        links = parse_streams(data, stream_type=self.stream_type)
         play_info = {
             'post_id': post_id,
             'translator_id': idt,

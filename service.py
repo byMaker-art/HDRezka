@@ -40,5 +40,5 @@ if __name__ == '__main__':
                     last_autosave = time.time()
             except Exception as ex:
                 log('service fault getTime ex: %s' % ex)
-        if monitor.waitForAbort(1):
+        if monitor.waitForAbort(15):
             break

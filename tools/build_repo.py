@@ -36,7 +36,7 @@ def get_version(xml_path, addon_id):
 
 def zip_addon(addon_root, addon_id, target_zip, exclude_dirs=None, exclude_files=None):
     if exclude_dirs is None:
-        exclude_dirs = {".git", ".idea", "__pycache__", ".vscode", "repo", "repository.hdrezka", "packages", "tools"}
+        exclude_dirs = {".git", ".idea", "__pycache__", ".vscode", "repo", "repository.hdrezka", "packages", "tools", "img"}
     if exclude_files is None:
         exclude_files = {".DS_Store", ".gitignore"}
 
@@ -87,6 +87,8 @@ def build_all():
     shutil.copy2(plugin_repo_zip, plugin_pkg_zip)
     shutil.copy2(os.path.join(BASE_DIR, "icon.png"), os.path.join(ZIPS_DIR, ADDON_ID, "icon.png"))
     shutil.copy2(os.path.join(BASE_DIR, "fanart.jpg"), os.path.join(ZIPS_DIR, ADDON_ID, "fanart.jpg"))
+    if os.path.exists(os.path.join(BASE_DIR, "fanart.png")):
+        shutil.copy2(os.path.join(BASE_DIR, "fanart.png"), os.path.join(ZIPS_DIR, ADDON_ID, "fanart.png"))
     shutil.copy2(os.path.join(BASE_DIR, "changelog.txt"), os.path.join(ZIPS_DIR, ADDON_ID, f"changelog-{plugin_ver}.txt"))
 
     # 3. Build repository zip
@@ -104,6 +106,8 @@ def build_all():
     )
     shutil.copy2(repo_repo_zip, repo_pkg_zip)
     shutil.copy2(os.path.join(BASE_DIR, REPO_ID, "icon.png"), os.path.join(ZIPS_DIR, REPO_ID, "icon.png"))
+    if os.path.exists(os.path.join(BASE_DIR, REPO_ID, "fanart.jpg")):
+        shutil.copy2(os.path.join(BASE_DIR, REPO_ID, "fanart.jpg"), os.path.join(ZIPS_DIR, REPO_ID, "fanart.jpg"))
 
     # 4. Generate addons.xml
     with open(plugin_xml, "r", encoding="utf-8") as f:
